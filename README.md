@@ -16,7 +16,7 @@ A full-screen interactive particle studio built with vanilla **HTML5**, **CSS3**
 
 <br />
 
-<img src="assets/image/preview.jpg" alt="Interactive Particle Background Pro V2 Live Preview" width="100%" />
+<img src="assets/image/readme/preview.jpg" alt="Interactive Particle Background Pro V2 Live Preview" width="100%" />
 
 </div>
 
@@ -66,18 +66,18 @@ Select any game directly from the **Mini games** bar with a live Score / Combo /
 Switch scenes in one click using the **Mood Presets** bar *(Default preview shown at the top)*:
 
 <div align="center">
-  <img src="assets/image/mood-presets.png" alt="Mood Presets Controls" width="320" />
+  <img src="assets/image/readme/mood-presets.png" alt="Mood Presets Controls" width="320" />
 </div>
 
 <br />
 
 | Galaxy | Hearts | Matrix |
 | :---: | :---: | :---: |
-| <img src="assets/image/mood-galaxy.jpg" alt="Galaxy Mood" width="260" /> | <img src="assets/image/mood-hearts.jpg" alt="Hearts Mood" width="260" /> | <img src="assets/image/mood-matrix.jpg" alt="Matrix Mood" width="260" /> |
+| <img src="assets/image/readme/mood-galaxy.jpg" alt="Galaxy Mood" width="260" /> | <img src="assets/image/readme/mood-hearts.jpg" alt="Hearts Mood" width="260" /> | <img src="assets/image/readme/mood-matrix.jpg" alt="Matrix Mood" width="260" /> |
 | **Sunset** | **Warp** | **Ocean** |
-| <img src="assets/image/mood-sunset.jpg" alt="Sunset Mood" width="260" /> | <img src="assets/image/mood-warp.jpg" alt="Warp Mood" width="260" /> | <img src="assets/image/mood-ocean.jpg" alt="Ocean Mood" width="260" /> |
+| <img src="assets/image/readme/mood-sunset.jpg" alt="Sunset Mood" width="260" /> | <img src="assets/image/readme/mood-warp.jpg" alt="Warp Mood" width="260" /> | <img src="assets/image/readme/mood-ocean.jpg" alt="Ocean Mood" width="260" /> |
 | **Storm** | **Eclipse** | **Sakura** |
-| <img src="assets/image/mood-storm.jpg" alt="Storm Mood" width="260" /> | <img src="assets/image/mood-eclipse.jpg" alt="Eclipse Mood" width="260" /> | <img src="assets/image/mood-sakura.jpg" alt="Sakura Mood" width="260" /> |
+| <img src="assets/image/readme/mood-storm.jpg" alt="Storm Mood" width="260" /> | <img src="assets/image/readme/mood-eclipse.jpg" alt="Eclipse Mood" width="260" /> | <img src="assets/image/readme/mood-sakura.jpg" alt="Sakura Mood" width="260" /> |
 
 ---
 
@@ -104,10 +104,13 @@ Interactive-Particle-Background-Pro-V2/
 ├── script.js                    # Canvas physics, 3D math, morphing, audio & games
 ├── README.md                    # Documentation & wallpaper gallery
 └── assets/
-    ├── image/                   # 9 custom 4K wallpapers (3840x2160) + live mood previews
-    │   ├── preview.jpg
-    │   ├── mood-presets.png
-    │   ├── mood-*.jpg         # Live captures for Galaxy..Sakura mood presets
+    ├── image/                   # 9 custom 4K wallpapers (3840x2160) & favicons
+    │   ├── readme/              # README preview & live mood capture screenshots
+    │   │   ├── preview.jpg
+    │   │   ├── mood-presets.png
+    │   │   └── mood-*.jpg
+    │   ├── favicon.svg
+    │   ├── favicon.png
     │   ├── bg-aurora.jpg
     │   ├── bg-cyber.jpg
     │   ├── bg-eclipse.jpg

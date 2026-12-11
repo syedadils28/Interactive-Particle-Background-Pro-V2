@@ -1722,8 +1722,10 @@ function applyPreset(key, userTriggered = true) {
   }
 }
 
+const panelEl = document.querySelector('.panel');
 document.querySelectorAll('[data-preset]').forEach(btn => btn.addEventListener('click', () => {
   applyPreset(btn.dataset.preset, true);
+  if (panelEl) panelEl.open = false;
 }));
 const segGroups = [];
 function bindSegmented(attr, key, onChange) {
@@ -2224,7 +2226,6 @@ zenBtn.addEventListener('click', toggleZen);
 zenExit.addEventListener('click', toggleZen);
 
 // Clicking outside interactive UI collapses open sidebar, or cycles force mode and spawns a ripple
-const panelEl = document.querySelector('.panel');
 const forceModes = ENUMS.forceMode;
 const forceSegSync = segGroups[3];
 addEventListener('click', e => {

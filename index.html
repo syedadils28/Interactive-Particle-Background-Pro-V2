@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="SACODER — SYED ADIL S">
+  <title>Interactive Particle Background</title>
+  <meta name="description"
+    content="A full-screen interactive particle background built with HTML, CSS and JavaScript on canvas.">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <div class="bg-layer" id="bg-layer" aria-hidden="true"></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+
+  <main class="hero">
+    <h1 class="brand">SACODER</h1>
+    <div class="author-badge">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="role">Author</span>
+      <span class="divider" aria-hidden="true"></span>
+      <strong class="full-name">SYED ADIL S</strong>
+      <span class="divider" aria-hidden="true"></span>
+      <nav class="badge-links" aria-label="Author links">
+        <a href="https://github.com/syedadils28" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile"
+          title="GitHub">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
+            <path
+              d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+          </svg>
+        </a>
+        <a href="https://github.com/syedadils28/Interactive-Particle-Background" target="_blank"
+          rel="noopener noreferrer" aria-label="Project repository" title="Project Repo">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 18l6-6-6-6" />
+            <path d="M8 6l-6 6 6 6" />
+          </svg>
+        </a>
+        <a href="mailto:syedadils20004@gmail.com" aria-label="Email Syed Adil S" title="Email">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2" />
+            <path d="m3 7 9 6 9-6" />
+          </svg>
+        </a>
+      </nav>
+    </div>
+    <p class="tagline">Make your site alive</p>
+    <p class="hint">Move your mouse or finger across the screen. Click to switch force mode · Double-click to drop a
+      gravity well.</p>
+  </main>
+
+  <details class="panel">
+    <summary><span class="panel-orb" aria-hidden="true"></span><span class="panel-label">Customize particles</span>
+    </summary>
+    <div class="body">
+      <p class="group-title">Mood presets</p>
+      <div class="seg presets" role="group" aria-label="Mood presets">
+        <button data-preset="default" aria-pressed="true">Default</button>
+        <button data-preset="galaxy" aria-pressed="false">Galaxy</button>
+        <button data-preset="hearts" aria-pressed="false">Hearts</button>
+        <button data-preset="matrix" aria-pressed="false">Matrix</button>
+        <button data-preset="sunset" aria-pressed="false">Sunset</button>
+        <button data-preset="warp" aria-pressed="false">Warp</button>
+        <button data-preset="ocean" aria-pressed="false">Ocean</button>
+        <button data-preset="storm" aria-pressed="false">Storm</button>
+        <button data-preset="eclipse" aria-pressed="false">Eclipse</button>
+        <button data-preset="sakura" aria-pressed="false">Sakura</button>
+      </div>
+
+      <p class="group-title">Particles &amp; lines</p>
+      <div class="row"><label for="count">Particle count</label><input id="count" type="range" min="30" max="500"
+          value="120"><output></output></div>
+      <div class="row"><label for="size">Particle size</label><input id="size" type="range" min="1" max="6" step="0.5"
+          value="2"><output></output></div>
+      <div class="row"><label for="radius">Mouse radius</label><input id="radius" type="range" min="40" max="300"
+          value="120"><output></output></div>
+      <div class="row"><label for="speed">Speed</label><input id="speed" type="range" min="0.2" max="3" step="0.1"
+          value="0.5"><output></output></div>
+      <div class="row"><label for="link">Link distance</label><input id="link" type="range" min="50" max="240"
+          value="130"><output></output></div>
+      <div class="row"><label for="glow">Glow</label><input id="glow" type="range" min="0" max="20"
+          value="8"><output></output></div>
+      <div class="row"><label for="lineAlpha">Line opacity</label><input id="lineAlpha" type="range" min="0.1" max="1"
+          step="0.1" value="0.5"><output></output></div>
+      <div class="row"><label for="lineWidth">Line width</label><input id="lineWidth" type="range" min="0.5" max="3"
+          step="0.5" value="1"><output></output></div>
+
+      <p class="group-title">Particle shape</p>
+      <div class="seg shapes" role="group" aria-label="Particle shape">
+        <button data-shape="circle" aria-pressed="true">Circle</button>
+        <button data-shape="diamond" aria-pressed="false">Diamond</button>
+        <button data-shape="star" aria-pressed="false">Star</button>
+        <button data-shape="triangle" aria-pressed="false">Triangle</button>
+        <button data-shape="hexagon" aria-pressed="false">Hexagon</button>
+        <button data-shape="ring" aria-pressed="false">Ring</button>
+        <button data-shape="heart" aria-pressed="false">Heart</button>
+      </div>
+
+      <p class="group-title">Connection style</p>
+      <div class="seg" role="group" aria-label="Connection mode">
+        <button data-mode="lines" aria-pressed="true">Lines</button>
+        <button data-mode="rings" aria-pressed="false">Rings</button>
+        <button data-mode="dots" aria-pressed="false">Dots</button>
+        <button data-mode="curves" aria-pressed="false">Curves</button>
+        <button data-mode="circuit" aria-pressed="false">Circuit</button>
+        <button data-mode="pulse" aria-pressed="false">Pulse</button>
+      </div>
+
+      <p class="group-title">Flow direction</p>
+      <div class="seg" role="group" aria-label="Flow direction">
+        <button data-flow="float" aria-pressed="true">Float</button>
+        <button data-flow="rise" aria-pressed="false">Rise</button>
+        <button data-flow="fall" aria-pressed="false">Fall</button>
+        <button data-flow="orbit" aria-pressed="false">Orbit</button>
+        <button data-flow="wave" aria-pressed="false">Wave</button>
+        <button data-flow="burst" aria-pressed="false">Burst</button>
+      </div>
+
+      <p class="group-title">Text</p>
+      <div class="seg" role="group" aria-label="Hero style">
+        <button data-hero-style="glow" aria-pressed="true">Glow</button>
+        <button data-hero-style="minimal" aria-pressed="false">3D Neon</button>
+        <button data-hero-style="cyber" aria-pressed="false">Royal Glow</button>
+      </div>
+      <div class="toggles">
+        <button class="toggle" id="hide-text" aria-pressed="true">Text: on</button>
+        <button class="toggle" id="save-text" aria-pressed="true">PNG text: on</button>
+      </div>
+      <details class="sub-panel">
+        <summary>Edit hero text</summary>
+        <div class="text-fields">
+          <div class="field"><label for="brand-input">Title</label><input id="brand-input" type="text" maxlength="24"
+              value="SACODER"></div>
+          <div class="field"><label for="author-input">Author</label><input id="author-input" type="text" maxlength="32"
+              value="SYED ADIL S"></div>
+          <div class="field"><label for="tagline-input">Tagline</label><input id="tagline-input" type="text"
+              maxlength="48" value="Make your site alive"></div>
+        </div>
+      </details>
+
+      <p class="group-title">Morph</p>
+      <div class="seg morph-modes" role="group" aria-label="Morph shape target">
+        <button data-morph-mode="none" aria-pressed="true">Off</button>
+        <button data-morph-mode="text" aria-pressed="false">Text</button>
+        <button data-morph-mode="heart" aria-pressed="false">Heart</button>
+        <button data-morph-mode="infinity" aria-pressed="false">Infinity</button>
+        <button data-morph-mode="spiral" aria-pressed="false">Spiral</button>
+        <label class="morph-upload" id="morph-upload-label" title="Upload PNG/logo to morph particles">
+          <span>+ Logo</span>
+          <input type="file" id="morph-upload" accept="image/*" aria-label="Upload logo image for particle morph">
+        </label>
+      </div>
+      <div class="toggles">
+        <button class="toggle" id="story" aria-pressed="false">Story: off</button>
+        <button class="toggle" id="key-fx" aria-pressed="false">Key FX: off</button>
+      </div>
+
+      <p class="group-title">3D Hologram shape</p>
+      <div class="seg shapes-3d" role="group" aria-label="3D hologram projection">
+        <button data-shape3d="none" aria-pressed="true">Flat</button>
+        <button data-shape3d="sphere" aria-pressed="false">Sphere</button>
+        <button data-shape3d="torus" aria-pressed="false">Torus</button>
+        <button data-shape3d="cube" aria-pressed="false">Cube</button>
+        <button data-shape3d="helix" aria-pressed="false">DNA</button>
+        <button data-shape3d="pyramid" aria-pressed="false">Pyramid</button>
+        <button data-shape3d="mobius" aria-pressed="false">Mobius</button>
+      </div>
+
+      <p class="group-title">Weather FX</p>
+      <div class="seg weather-modes" role="group" aria-label="Weather overlay">
+        <button data-weather="none" aria-pressed="true">None</button>
+        <button data-weather="rain" aria-pressed="false">Neon Rain</button>
+        <button data-weather="sakura" aria-pressed="false">Sakura</button>
+        <button data-weather="lightning" aria-pressed="false">Lightning</button>
+        <button data-weather="snow" aria-pressed="false">Snow</button>
+        <button data-weather="fireflies" aria-pressed="false">Fireflies</button>
+        <button data-weather="embers" aria-pressed="false">Embers</button>
+      </div>
+
+      <p class="group-title">Mouse force</p>
+      <div class="seg force-modes" role="group" aria-label="Mouse force mode">
+        <button data-force="repel" aria-pressed="true">Repel</button>
+        <button data-force="attract" aria-pressed="false">Attract</button>
+        <button data-force="vortex" aria-pressed="false">Vortex</button>
+        <button data-force="hole" aria-pressed="false">Black Hole</button>
+        <button data-force="freeze" aria-pressed="false">Freeze</button>
+      </div>
+
+      <p class="group-title">Effects &amp; toggles</p>
+      <div class="toggles">
+        <button class="toggle" id="wall-mode" aria-pressed="false">Wall Brush: off</button>
+        <button class="toggle" id="mirror" aria-pressed="false">Mirror: off</button>
+        <button class="toggle" id="depth" aria-pressed="true">3D Depth: on</button>
+        <button class="toggle" id="trails" aria-pressed="false">Trails: off</button>
+        <button class="toggle" id="stars" aria-pressed="false">Stars: off</button>
+        <button class="toggle" id="fireworks" aria-pressed="false">Fireworks: off</button>
+        <button class="toggle" id="hue-shift" aria-pressed="false">Hue Shift: off</button>
+        <button class="toggle" id="brush" aria-pressed="true">Brush: on</button>
+        <button class="toggle" id="eq" aria-pressed="true">EQ Ring: on</button>
+        <button class="toggle" id="beat-ripples" aria-pressed="true">Beat burst: on</button>
+        <button class="toggle" id="cursor-fx" aria-pressed="true">Cursor FX: on</button>
+        <button class="toggle" id="ring" aria-pressed="true">Cursor ring: on</button>
+        <button class="toggle" id="auto-time" aria-pressed="false">Auto Time: off</button>
+        <button class="toggle" id="automix" aria-pressed="false">Auto Mix: off</button>
+        <button class="toggle" id="tilt" aria-pressed="false">Tilt: off</button>
+        <button class="toggle" id="parallax" aria-pressed="true">Parallax: on</button>
+        <button class="toggle" id="hud" aria-pressed="false">FPS HUD: off</button>
+      </div>
+
+      <p class="group-title">Mini games</p>
+      <div class="seg game-modes" role="group" aria-label="Mini games">
+        <button data-game-mode="none" aria-pressed="true">Off</button>
+        <button data-game-mode="orb" aria-pressed="false">Orbs</button>
+        <button data-game-mode="pop" aria-pressed="false">Pop</button>
+        <button data-game-mode="snake" aria-pressed="false">Snake</button>
+        <button data-game-mode="dodge" aria-pressed="false">Dodge</button>
+      </div>
+
+      <p class="group-title">Colors &amp; backdrop</p>
+      <div class="swatches-row">
+        <div class="swatches" role="group" aria-label="Particle color theme">
+          <button data-theme="aurora" aria-pressed="true" aria-label="Aurora theme" title="Aurora"
+            style="background:linear-gradient(135deg,#ff8a3d,#a770ff,#35d4ff)"></button>
+          <button data-theme="cyber" aria-pressed="false" aria-label="Cyberpunk theme" title="Cyberpunk"
+            style="background:linear-gradient(135deg,#ff2a85,#9d4edd,#00f5d4)"></button>
+          <button data-theme="emerald" aria-pressed="false" aria-label="Emerald theme" title="Emerald"
+            style="background:linear-gradient(135deg,#a3e635,#10b981,#38bdf8)"></button>
+          <button data-theme="ember" aria-pressed="false" aria-label="Ember theme" title="Ember"
+            style="background:linear-gradient(135deg,#fde047,#f97316,#f43f5e)"></button>
+          <button data-theme="mono" aria-pressed="false" aria-label="Monochrome theme" title="Monochrome"
+            style="background:linear-gradient(135deg,#94a3b8,#e2e8f0,#ffffff)"></button>
+          <label class="color-pick" title="Custom color">
+            <input type="color" id="custom-color" value="#4f8cff" aria-label="Custom particle color">
+          </label>
+        </div>
+        <div class="bg-swatches" role="group" aria-label="Background theme">
+          <button data-bg="midnight" aria-pressed="true" aria-label="Midnight background" title="Midnight"
+            style="background:#0d1117"></button>
+          <button data-bg="black" aria-pressed="false" aria-label="Pitch black background" title="Pitch Black"
+            style="background:#000000"></button>
+          <button data-bg="navy" aria-pressed="false" aria-label="Deep navy background" title="Deep Navy"
+            style="background:#070d1f"></button>
+          <button data-bg="void" aria-pressed="false" aria-label="Void purple background" title="Void Purple"
+            style="background:#140b24"></button>
+        </div>
+      </div>
+
+      <p class="group-title">4K wallpapers</p>
+      <div class="bg-images" role="group" aria-label="4K background wallpapers">
+        <button data-bg-img="none" aria-pressed="false" title="Solid color background">Solid</button>
+        <button data-bg-img="nebula" aria-pressed="true" aria-label="Nebula 4K wallpaper" title="Nebula 4K"
+          style="background-image:url('assets/image/bg-nebula.jpg')"></button>
+        <button data-bg-img="aurora" aria-pressed="false" aria-label="Aurora 4K wallpaper" title="Aurora 4K"
+          style="background-image:url('assets/image/bg-aurora.jpg')"></button>
+        <button data-bg-img="cyber" aria-pressed="false" aria-label="Cyber 4K wallpaper" title="Cyber 4K"
+          style="background-image:url('assets/image/bg-cyber.jpg')"></button>
+        <button data-bg-img="peaks" aria-pressed="false" aria-label="Peaks 4K wallpaper" title="Peaks 4K"
+          style="background-image:url('assets/image/bg-peaks.jpg')"></button>
+        <button data-bg-img="ocean" aria-pressed="false" aria-label="Ocean 4K wallpaper" title="Ocean 4K"
+          style="background-image:url('assets/image/bg-ocean.jpg')"></button>
+        <button data-bg-img="sakura" aria-pressed="false" aria-label="Sakura 4K wallpaper" title="Sakura 4K"
+          style="background-image:url('assets/image/bg-sakura.jpg')"></button>
+        <button data-bg-img="eclipse" aria-pressed="false" aria-label="Eclipse 4K wallpaper" title="Eclipse 4K"
+          style="background-image:url('assets/image/bg-eclipse.jpg')"></button>
+        <button data-bg-img="matrix" aria-pressed="false" aria-label="Matrix 4K wallpaper" title="Matrix 4K"
+          style="background-image:url('assets/image/bg-matrix.jpg')"></button>
+        <button data-bg-img="sunset" aria-pressed="false" aria-label="Sunset 4K wallpaper" title="Sunset 4K"
+          style="background-image:url('assets/image/bg-sunset.jpg')"></button>
+        <label class="bg-upload" id="bg-upload-label" title="Upload custom background image">
+          <span>+ Img</span>
+          <input type="file" id="bg-upload" accept="image/*" aria-label="Upload custom background image">
+        </label>
+      </div>
+
+      <p class="group-title">Music &amp; audio</p>
+      <div class="audio-row" role="group" aria-label="Audio reactive mode">
+        <button class="toggle" id="audio-default" aria-pressed="false" title="Play built-in Desi synth tracks">Default
+          Audio</button>
+        <label class="audio-file-btn" title="Upload 1 or more Hindi/MP3 audio files">
+          <span>Audio Files</span>
+          <input type="file" id="audio-file" accept="audio/*" multiple
+            aria-label="Upload audio files for music reactive mode">
+        </label>
+        <button class="toggle" id="audio-stop" hidden title="Stop audio reaction">Stop</button>
+      </div>
+      <div class="track-row" id="track-row" hidden>
+        <button class="track-nav" id="audio-prev" aria-label="Previous track" title="Previous track">&#9664;</button>
+        <select id="audio-track" aria-label="Select audio track"></select>
+        <button class="track-nav" id="audio-next" aria-label="Next track" title="Next track">&#9654;</button>
+      </div>
+
+      <p class="group-title">Actions</p>
+      <div class="actions">
+        <button id="play" aria-pressed="false" title="Pause or resume (Space)">Pause</button>
+        <button id="reset" title="Reset defaults">Reset</button>
+        <button id="save" title="Save snapshot as PNG">Save PNG</button>
+        <button id="share" title="Copy shareable preset link">Copy Link</button>
+        <button id="zen" aria-pressed="false" title="Toggle Zen mode (H)">Zen</button>
+        <button id="clear-wells" hidden title="Remove all gravity wells">Clear Wells</button>
+        <button id="clear-walls" hidden title="Remove all drawn neon walls">Clear Walls</button>
+      </div>
+    </div>
+  </details>
+
+  <div class="fps-hud" id="fps-hud" hidden aria-live="off">60 FPS</div>
+  <div class="game-hud" id="game-hud" hidden aria-live="polite">Score: 0 · x1</div>
+  <button class="zen-exit" id="zen-exit" hidden aria-label="Show UI">Show UI (H)</button>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

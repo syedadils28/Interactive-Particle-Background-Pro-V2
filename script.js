@@ -1603,14 +1603,15 @@ function animate(now = performance.now()) {
 }
 
 /* ---------- Input ---------- */
-let isBrushing = false, dragStartX = 0, dragStartY = 0, suppressNextClick = false, wallLastX = 0, wallLastY = 0;
+let isBrushing = false, dragStartX = 0, dragStartY = 0, suppressNextClick = false, pointerDownInPanel = false, wallLastX = 0, wallLastY = 0;
 function pushRibbon(x, y) {
   if (!cfg.cursorFx) return;
   ribbon.push({ x, y, life: 1 });
   if (ribbon.length > 24) ribbon.shift();
 }
 addEventListener('pointerdown', e => {
-  if (e.target.closest('.panel, .zen-exit, .author-badge')) return;
+  pointerDownInPanel = Boolean(e.target.closest('.panel, .zen-exit, .author-badge'));
+  if (pointerDownInPanel) return;
   isBrushing = true;
   dragStartX = wallLastX = e.clientX;
   dragStartY = wallLastY = e.clientY;
@@ -2222,12 +2223,18 @@ const toggleZen = () => {
 zenBtn.addEventListener('click', toggleZen);
 zenExit.addEventListener('click', toggleZen);
 
-// Clicking outside interactive UI cycles force mode and spawns a ripple; double-click drops a gravity well
+// Clicking outside interactive UI collapses open sidebar, or cycles force mode and spawns a ripple
+const panelEl = document.querySelector('.panel');
 const forceModes = ENUMS.forceMode;
 const forceSegSync = segGroups[3];
 addEventListener('click', e => {
   if (e.target.closest('.panel, .zen-exit, .author-badge')) return;
+  if (pointerDownInPanel) { pointerDownInPanel = false; return; }
   if (suppressNextClick) { suppressNextClick = false; return; }
+  if (panelEl && panelEl.open) {
+    panelEl.open = false;
+    return;
+  }
   if (cfg.gameMode === 'pop' && tryPopTarget(e.clientX, e.clientY)) {
     if (paused) renderFrame();
     return;
